@@ -104,7 +104,7 @@ golang-clean: ## Remove Go build artifacts
 	@$(MAKE) -C ./orderservice -f Makefile clean PROJECT_DIR="$(PROJECT_DIR)" BIN_DIR="$(BIN_DIR)"
 	@rm -rf "$(BIN_DIR)"
 
-golang-docker-build: golang-codegen ## Build Go service Docker images entirely in Docker
+golang-docker-build: ## Build Go service Docker images entirely in Docker
 	@$(MAKE) -C ./analyticsservice -f Makefile docker-build USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
 	@$(MAKE) -C ./automationservice -f Makefile docker-build USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
 	@$(MAKE) -C ./inventoryservice -f Makefile docker-build USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
