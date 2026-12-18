@@ -28,12 +28,12 @@ Preserve the order ID, status, and processing time. Count all item results and r
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Go` section
-- [ ] Open `orderservice/internal/functions/order/maptoorderprocessed.go` and preserve its generated contract
-- [ ] Inspect input type `OrderState` in `orderservice/internal/types/orderstate.go`
-- [ ] Inspect output type `OrderProcessed` in `model_go/pkg/types/orderprocessed.go`
-- [ ] Implement the Go function and propagate the received `context.Context`
-- [ ] Run `make test`
-- [ ] Implement meaningful assertions in `orderservice/internal/functions/order/maptoorderprocessed_test.go`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task5.md — MapToOrderProcessed — Go — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Go` section
+- [x] Open `orderservice/internal/functions/order/maptoorderprocessed.go` and preserve its generated contract
+- [x] Inspect input type `OrderState` in `orderservice/internal/types/orderstate.go`
+- [x] Inspect output type `OrderProcessed` in `model_go/pkg/types/orderprocessed.go`
+- [x] Implement the Go function and propagate the received `context.Context`
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `orderservice/internal/functions/order/maptoorderprocessed_test.go`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task5.md — MapToOrderProcessed — Go — done`

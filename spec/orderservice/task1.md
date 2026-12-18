@@ -29,11 +29,11 @@ Consumers decode the event and mark its Kafka message processed only after the p
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Go` section
-- [ ] Open `orderservice/internal/functions/endpoint/orderprocessedendpointsink.go` and preserve its generated contract
-- [ ] Inspect input type `OrderProcessed` in `model_go/pkg/types/orderprocessed.go`
-- [ ] Inspect output type `OrderProcessed` in `model_go/pkg/types/orderprocessed.go`
-- [ ] Implement the Go function and propagate the received `context.Context`
-- [ ] Run `make test`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task1.md — OrderProcessedEndpointSink — Go — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Go` section
+- [x] Open `orderservice/internal/functions/endpoint/orderprocessedendpointsink.go` and preserve its generated contract
+- [x] Inspect input type `OrderProcessed` in `model_go/pkg/types/orderprocessed.go`
+- [x] Inspect output type `OrderProcessed` in `model_go/pkg/types/orderprocessed.go`
+- [x] Implement the Go function and propagate the received `context.Context`
+- [x] Run `make test`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task1.md — OrderProcessedEndpointSink — Go — done`

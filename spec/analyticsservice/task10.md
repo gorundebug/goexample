@@ -26,11 +26,11 @@ Validate the terminal event emitted after three passes through the feedback cycl
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Go` section
-- [ ] Open `analyticsservice/internal/functions/endpoint/cycleanalyticsresultsink.go` and preserve its generated contract
-- [ ] Inspect input type `AnalyticsEvent` in `analyticsservice/internal/types/analyticsevent.go`
-- [ ] Inspect output type `AnalyticsEvent` in `analyticsservice/internal/types/analyticsevent.go`
-- [ ] Implement the Go function and propagate the received `context.Context`
-- [ ] Run `make test`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] analyticsservice/task10.md — CycleAnalyticsResultSink — Go — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Go` section
+- [x] Open `analyticsservice/internal/functions/endpoint/cycleanalyticsresultsink.go` and preserve its generated contract
+- [x] Inspect input type `AnalyticsEvent` in `analyticsservice/internal/types/analyticsevent.go`
+- [x] Inspect output type `AnalyticsEvent` in `analyticsservice/internal/types/analyticsevent.go`
+- [x] Implement the Go function and propagate the received `context.Context`
+- [x] Run `make test`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/task10.md — CycleAnalyticsResultSink — Go — done`

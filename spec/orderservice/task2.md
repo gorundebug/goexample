@@ -38,14 +38,14 @@ If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR 
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Go` section
-- [ ] Open `orderservice/internal/functions/endpoint/processorderitemsink.go` and preserve its generated contract
-- [ ] Read `inventory_service_api/proto/inventoryserviceapi/processorderitem/processorderitem.proto`; change the source contract rather than generated bindings
-- [ ] Inspect input type `OrderItem` in `model_go/pkg/types/orderitem.go`
-- [ ] Inspect output type `OrderItemResult` in `model_go/pkg/types/orderitemresult.go`
-- [ ] Inspect error type `OrderState` in `orderservice/internal/types/orderstate.go`
-- [ ] Implement the Go function and propagate the received `context.Context`
-- [ ] Run `make test`
-- [ ] Verify the endpoint/result lifecycle, including completion and error paths
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task2.md — ProcessOrderItemSink — Go — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Go` section
+- [x] Open `orderservice/internal/functions/endpoint/processorderitemsink.go` and preserve its generated contract
+- [x] Read `inventory_service_api/proto/inventoryserviceapi/processorderitem/processorderitem.proto`; change the source contract rather than generated bindings
+- [x] Inspect input type `OrderItem` in `model_go/pkg/types/orderitem.go`
+- [x] Inspect output type `OrderItemResult` in `model_go/pkg/types/orderitemresult.go`
+- [x] Inspect error type `OrderState` in `orderservice/internal/types/orderstate.go`
+- [x] Implement the Go function and propagate the received `context.Context`
+- [x] Run `make test`
+- [x] Verify the endpoint/result lifecycle, including completion and error paths
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task2.md — ProcessOrderItemSink — Go — done`

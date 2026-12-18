@@ -38,13 +38,13 @@ If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR 
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Go` section
-- [ ] Open `inventoryservice/internal/functions/endpoint/processorderitemsource.go` and preserve its generated contract
-- [ ] Read `inventory_service_api/proto/inventoryserviceapi/processorderitem/processorderitem.proto`; change the source contract rather than generated bindings
-- [ ] Inspect emitted message type `OrderItem` in `model_go/pkg/types/orderitem.go`
-- [ ] Inspect graph result type `OrderItemResult` in `model_go/pkg/types/orderitemresult.go`
-- [ ] Implement the Go function and propagate the received `context.Context`
-- [ ] Run `make test`
-- [ ] Verify the endpoint/result lifecycle, including completion and error paths
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] inventoryservice/task1.md — ProcessOrderItemSource — Go — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Go` section
+- [x] Open `inventoryservice/internal/functions/endpoint/processorderitemsource.go` and preserve its generated contract
+- [x] Read `inventory_service_api/proto/inventoryserviceapi/processorderitem/processorderitem.proto`; change the source contract rather than generated bindings
+- [x] Inspect emitted message type `OrderItem` in `model_go/pkg/types/orderitem.go`
+- [x] Inspect graph result type `OrderItemResult` in `model_go/pkg/types/orderitemresult.go`
+- [x] Implement the Go function and propagate the received `context.Context`
+- [x] Run `make test`
+- [x] Verify the endpoint/result lifecycle, including completion and error paths
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] inventoryservice/task1.md — ProcessOrderItemSource — Go — done`

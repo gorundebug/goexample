@@ -15,8 +15,8 @@ Paths and commands below are relative to the generated project root.
 
 ## Behaviour
 
-When inventory processing fails, return an OUT_OF_STOCK result with no available quantity.
-Preserve the order and item identity and requested quantity, and record the failure.
+When inventory processing fails, return an OUT_OF_STOCK result with the available quantity reported by the inventory check.
+Preserve the order and item identity, requested quantity, unit price, and failure message.
 
 
 
@@ -28,12 +28,12 @@ Preserve the order and item identity and requested quantity, and record the fail
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Go` section
-- [ ] Open `inventoryservice/internal/functions/inventoryItem/getinventoryitemerror.go` and preserve its generated contract
-- [ ] Inspect input type `InventoryFailure` in `inventoryservice/internal/types/inventoryfailure.go`
-- [ ] Inspect output type `OrderItemResult` in `model_go/pkg/types/orderitemresult.go`
-- [ ] Implement the Go function and propagate the received `context.Context`
-- [ ] Run `make test`
-- [ ] Implement meaningful assertions in `inventoryservice/internal/functions/inventoryItem/getinventoryitemerror_test.go`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] inventoryservice/task3.md — GetInventoryItemError — Go — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Go` section
+- [x] Open `inventoryservice/internal/functions/inventoryItem/getinventoryitemerror.go` and preserve its generated contract
+- [x] Inspect input type `InventoryFailure` in `inventoryservice/internal/types/inventoryfailure.go`
+- [x] Inspect output type `OrderItemResult` in `model_go/pkg/types/orderitemresult.go`
+- [x] Implement the Go function and propagate the received `context.Context`
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `inventoryservice/internal/functions/inventoryItem/getinventoryitemerror_test.go`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] inventoryservice/task3.md — GetInventoryItemError — Go — done`

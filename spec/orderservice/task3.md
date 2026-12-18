@@ -39,13 +39,13 @@ Calculate the total from processed item prices, falling back to the submitted to
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Go` section
-- [ ] Open `orderservice/internal/functions/endpoint/processordersource.go` and preserve its generated contract
-- [ ] Read `order_service_api/openapi/orderserviceapi/processorder/processorder.yaml`; change the source contract rather than generated bindings
-- [ ] Inspect emitted message type `Order` in `orderservice/internal/types/order.go`
-- [ ] Inspect graph result type `OrderState` in `orderservice/internal/types/orderstate.go`
-- [ ] Implement the Go function and propagate the received `context.Context`
-- [ ] Run `make test`
-- [ ] Verify the endpoint/result lifecycle, including completion and error paths
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task3.md — ProcessOrderSource — Go — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Go` section
+- [x] Open `orderservice/internal/functions/endpoint/processordersource.go` and preserve its generated contract
+- [x] Read `order_service_api/openapi/orderserviceapi/processorder/processorder.yaml`; change the source contract rather than generated bindings
+- [x] Inspect emitted message type `Order` in `orderservice/internal/types/order.go`
+- [x] Inspect graph result type `OrderState` in `orderservice/internal/types/orderstate.go`
+- [x] Implement the Go function and propagate the received `context.Context`
+- [x] Run `make test`
+- [x] Verify the endpoint/result lifecycle, including completion and error paths
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task3.md — ProcessOrderSource — Go — done`

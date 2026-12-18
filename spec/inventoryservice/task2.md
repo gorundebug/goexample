@@ -31,13 +31,13 @@ The example starts with SKU-001: 100, SKU-002: 50, and SKU-003: 25.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Go` section
-- [ ] Open `inventoryservice/internal/functions/inventoryItem/getinventoryitemdata.go` and preserve its generated contract
-- [ ] Inspect input type `OrderItem` in `model_go/pkg/types/orderitem.go`
-- [ ] Inspect output type `OrderItemResult` in `model_go/pkg/types/orderitemresult.go`
-- [ ] Inspect error type `InventoryFailure` in `inventoryservice/internal/types/inventoryfailure.go`
-- [ ] Implement the Go function and propagate the received `context.Context`
-- [ ] Run `make test`
-- [ ] Implement meaningful assertions in `inventoryservice/internal/functions/inventoryItem/getinventoryitemdata_test.go`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] inventoryservice/task2.md — GetInventoryItemData — Go — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Go` section
+- [x] Open `inventoryservice/internal/functions/inventoryItem/getinventoryitemdata.go` and preserve its generated contract
+- [x] Inspect input type `OrderItem` in `model_go/pkg/types/orderitem.go`
+- [x] Inspect output type `OrderItemResult` in `model_go/pkg/types/orderitemresult.go`
+- [x] Inspect error type `InventoryFailure` in `inventoryservice/internal/types/inventoryfailure.go`
+- [x] Implement the Go function and propagate the received `context.Context`
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `inventoryservice/internal/functions/inventoryItem/getinventoryitemdata_test.go`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] inventoryservice/task2.md — GetInventoryItemData — Go — done`

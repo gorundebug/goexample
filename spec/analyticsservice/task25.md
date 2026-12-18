@@ -26,12 +26,12 @@ Transform one callable SubStream input into its analytics result.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Go` section
-- [ ] Open `analyticsservice/internal/functions/substreamanalytics/buildsubstreamanalyticsresult.go` and preserve its generated contract
-- [ ] Inspect input type `AnalyticsEvent` in `analyticsservice/internal/types/analyticsevent.go`
-- [ ] Inspect output type `AnalyticsResult` in `analyticsservice/internal/types/analyticsresult.go`
-- [ ] Implement the Go function and propagate the received `context.Context`
-- [ ] Run `make test`
-- [ ] Implement meaningful assertions in `analyticsservice/internal/functions/substreamanalytics/buildsubstreamanalyticsresult_test.go`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] analyticsservice/task25.md — BuildSubstreamAnalyticsResult — Go — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Go` section
+- [x] Open `analyticsservice/internal/functions/substreamanalytics/buildsubstreamanalyticsresult.go` and preserve its generated contract
+- [x] Inspect input type `AnalyticsEvent` in `analyticsservice/internal/types/analyticsevent.go`
+- [x] Inspect output type `AnalyticsResult` in `analyticsservice/internal/types/analyticsresult.go`
+- [x] Implement the Go function and propagate the received `context.Context`
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `analyticsservice/internal/functions/substreamanalytics/buildsubstreamanalyticsresult_test.go`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/task25.md — BuildSubstreamAnalyticsResult — Go — done`

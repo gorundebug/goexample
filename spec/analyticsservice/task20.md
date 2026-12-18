@@ -27,12 +27,12 @@ Key the order analytics event for the multi-way join.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Go` section
-- [ ] Open `analyticsservice/internal/functions/multijoinanalytics/keyordersformultijoin.go` and preserve its generated contract
-- [ ] Inspect input type `AnalyticsEvent` in `analyticsservice/internal/types/analyticsevent.go`
-- [ ] Inspect output type `AnalyticsEvent` in `analyticsservice/internal/types/analyticsevent.go`
-- [ ] Implement the Go function and propagate the received `context.Context`
-- [ ] Run `make test`
-- [ ] Implement meaningful assertions in `analyticsservice/internal/functions/multijoinanalytics/keyordersformultijoin_test.go`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] analyticsservice/task20.md — KeyOrdersForMultiJoin — Go — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Go` section
+- [x] Open `analyticsservice/internal/functions/multijoinanalytics/keyordersformultijoin.go` and preserve its generated contract
+- [x] Inspect input type `AnalyticsEvent` in `analyticsservice/internal/types/analyticsevent.go`
+- [x] Inspect output type `AnalyticsEvent` in `analyticsservice/internal/types/analyticsevent.go`
+- [x] Implement the Go function and propagate the received `context.Context`
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `analyticsservice/internal/functions/multijoinanalytics/keyordersformultijoin_test.go`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/task20.md — KeyOrdersForMultiJoin — Go — done`
