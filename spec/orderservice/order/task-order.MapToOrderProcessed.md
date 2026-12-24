@@ -1,0 +1,41 @@
+# Task: `MapToOrderProcessed`
+
+> Rules: [`spec/rules.md`](../../rules.md)
+
+Paths and commands below are relative to the generated project root.
+
+| Field | Value |
+|-------|-------|
+| Language | `Go` |
+| Kind | `map` |
+| File | `orderservice/internal/functions/order/maptoorderprocessed.go` |
+| Test | `orderservice/internal/functions/order/maptoorderprocessed_test.go` |
+| Service | `Order Service` |
+
+
+## Behaviour
+
+Create an OrderProcessed event from the final order state.
+Preserve the order ID, status, and processing time. Count all item results and reserved items; for unsuccessful orders use the final status as the failure reason.
+
+
+
+
+
+## Stream types
+- Input: `OrderState` — `orderservice/internal/types/orderstate.go`
+- Output: `OrderProcessed` — `model_go/pkg/types/orderprocessed.go`
+
+## Checklist
+
+- [x] Read `servicegen://semantics/operator-selection` for the `map` task before implementation
+- [x] Read [`spec/rules.md`](../../rules.md), especially the `Go` section
+- [x] Open `orderservice/internal/functions/order/maptoorderprocessed.go` and preserve its generated contract
+- [x] Inspect input type `OrderState` in `orderservice/internal/types/orderstate.go`
+- [x] Inspect output type `OrderProcessed` in `model_go/pkg/types/orderprocessed.go`
+- [x] Implement the Go function and propagate the received `context.Context`
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `orderservice/internal/functions/order/maptoorderprocessed_test.go`
+- [x] Re-read this checklist
+- [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task orderservice/golang/order/MapToOrderProcessed/operator"` and record answers through the checker (task ledger `review-order.MapToOrderProcessed.md`, model ledgers per subject)
+- [x] Append to `spec/progress.md`: `- [x] orderservice/order/task-order.MapToOrderProcessed.md — MapToOrderProcessed — Go — done`
