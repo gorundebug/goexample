@@ -15,7 +15,8 @@ import (
 
 var _ transformation.ProcessFunction[*types.OrderProcessed, *types.OrderProcessed, error] = (*CountOrderProcessed)(nil)
 
-// CountOrderProcessed
+// CountOrderProcessed counts distinct order result events in a local FIFO window.
+// The window retains 65536 identities; eviction, restart or partition reassignment may recount older events.
 type CountOrderProcessed struct {
 	ordersTotal metrics.Int64CounterVec
 	mu          sync.Mutex
@@ -51,10 +52,11 @@ func (f *CountOrderProcessed) Process(ctx context.Context, _ runtime.Stream, val
 	out.Out(ctx, value)
 }
 
-// MakeCountOrderProcessed is instantiated once at application startup via its maker function.
-// The recent event window is node-owned and protected by its mutex.
+// CountOrderProcessedDependencies contains application-owned dependencies for this maker.
 type CountOrderProcessedDependencies struct{}
 
+// MakeCountOrderProcessed is instantiated once at application startup via its maker function.
+// The recent event window is node-owned and protected by its mutex.
 func MakeCountOrderProcessed(ctx context.Context, cfg *runtimecfg.ProcessStreamConfig, env environment.ServiceEnvironment, _ *CountOrderProcessedDependencies) (*CountOrderProcessed, error) {
 	counter, err := env.Metrics().Scope("analytics", nil).CounterVec(
 		"orders_total", "Distinct order result events observed by result (recent ID window)",

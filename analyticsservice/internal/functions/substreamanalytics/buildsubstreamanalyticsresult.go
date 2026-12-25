@@ -24,11 +24,12 @@ func (f *BuildSubstreamAnalyticsResult) Map(ctx context.Context, _ runtime.Strea
 	})
 }
 
+// BuildSubstreamAnalyticsResultDependencies contains application-owned dependencies for this maker.
+type BuildSubstreamAnalyticsResultDependencies struct{}
+
 // MakeBuildSubstreamAnalyticsResult is instantiated once at application startup via its maker function.
 // Fields of this struct are not protected by any synchronization — do not use
 // shared mutable state here without external synchronization.
-type BuildSubstreamAnalyticsResultDependencies struct{}
-
 func MakeBuildSubstreamAnalyticsResult(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment, _ *BuildSubstreamAnalyticsResultDependencies) (*BuildSubstreamAnalyticsResult, error) {
 	return &BuildSubstreamAnalyticsResult{}, nil
 }

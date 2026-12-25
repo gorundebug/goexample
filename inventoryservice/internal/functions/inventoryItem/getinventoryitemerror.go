@@ -33,11 +33,12 @@ func (f *GetInventoryItemError) Map(ctx context.Context, _ runtime.Stream, value
 
 }
 
+// GetInventoryItemErrorDependencies contains application-owned dependencies for this maker.
+type GetInventoryItemErrorDependencies struct{}
+
 // MakeGetInventoryItemError is instantiated once at application startup via its maker function.
 // Fields of this struct are not protected by any synchronization — do not use
 // shared mutable state here without external synchronization.
-type GetInventoryItemErrorDependencies struct{}
-
 func MakeGetInventoryItemError(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment, _ *GetInventoryItemErrorDependencies) (*GetInventoryItemError, error) {
 	return &GetInventoryItemError{}, nil
 }

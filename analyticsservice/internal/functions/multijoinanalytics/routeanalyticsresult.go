@@ -29,11 +29,12 @@ func (f *RouteAnalyticsResult) BuildSwitch(_ runtime.Stream, whenItems []transfo
 	}, nil
 }
 
+// RouteAnalyticsResultDependencies contains application-owned dependencies for this maker.
+type RouteAnalyticsResultDependencies struct{}
+
 // MakeRouteAnalyticsResult is instantiated once at application startup via its maker function.
 // Fields of this struct are not protected by any synchronization — do not use
 // shared mutable state here without external synchronization.
-type RouteAnalyticsResultDependencies struct{}
-
 func MakeRouteAnalyticsResult(ctx context.Context, cfg *runtimecfg.CaseStreamConfig, env environment.ServiceEnvironment, _ *RouteAnalyticsResultDependencies) (*RouteAnalyticsResult, error) {
 	return &RouteAnalyticsResult{}, nil
 }

@@ -25,11 +25,12 @@ func (f *ProcessOrderItems) FlatMap(ctx context.Context, _ runtime.Stream, value
 	}
 }
 
+// ProcessOrderItemsDependencies contains application-owned dependencies for this maker.
+type ProcessOrderItemsDependencies struct{}
+
 // MakeProcessOrderItems is instantiated once at application startup via its maker function.
 // Fields of this struct are not protected by any synchronization — do not use
 // shared mutable state here without external synchronization.
-type ProcessOrderItemsDependencies struct{}
-
 func MakeProcessOrderItems(ctx context.Context, cfg *runtimecfg.FlatMapStreamConfig, env environment.ServiceEnvironment, _ *ProcessOrderItemsDependencies) (*ProcessOrderItems, error) {
 	return &ProcessOrderItems{}, nil
 }

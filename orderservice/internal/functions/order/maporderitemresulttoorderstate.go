@@ -31,11 +31,12 @@ func (f *MapOrderItemResultToOrderState) Map(ctx context.Context, _ runtime.Stre
 	})
 }
 
+// MapOrderItemResultToOrderStateDependencies contains application-owned dependencies for this maker.
+type MapOrderItemResultToOrderStateDependencies struct{}
+
 // MakeMapOrderItemResultToOrderState is instantiated once at application startup via its maker function.
 // Fields of this struct are not protected by any synchronization — do not use
 // shared mutable state here without external synchronization.
-type MapOrderItemResultToOrderStateDependencies struct{}
-
 func MakeMapOrderItemResultToOrderState(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment, _ *MapOrderItemResultToOrderStateDependencies) (*MapOrderItemResultToOrderState, error) {
 	return &MapOrderItemResultToOrderState{}, nil
 }

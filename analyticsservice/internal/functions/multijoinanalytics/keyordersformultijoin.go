@@ -24,11 +24,12 @@ func (f *KeyOrdersForMultiJoin) KeyBy(ctx context.Context, _ runtime.Stream, val
 	})
 }
 
+// KeyOrdersForMultiJoinDependencies contains application-owned dependencies for this maker.
+type KeyOrdersForMultiJoinDependencies struct{}
+
 // MakeKeyOrdersForMultiJoin is instantiated once at application startup via its maker function.
 // Fields of this struct are not protected by any synchronization — do not use
 // shared mutable state here without external synchronization.
-type KeyOrdersForMultiJoinDependencies struct{}
-
 func MakeKeyOrdersForMultiJoin(ctx context.Context, cfg *runtimecfg.KeyByStreamConfig, env environment.ServiceEnvironment, _ *KeyOrdersForMultiJoinDependencies) (*KeyOrdersForMultiJoin, error) {
 	return &KeyOrdersForMultiJoin{}, nil
 }
