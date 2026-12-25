@@ -3,6 +3,7 @@ package endpoint
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	runtimecfg "github.com/gorundebug/servicelib/runtime/config"
 
 	datasourcekafka "github.com/gorundebug/servicelib/datasource/kafka"
@@ -80,7 +81,10 @@ func (ep *OrderProcessedEndpointSource) ConsumeMessage(ctx context.Context, sc d
 	if err := json.Unmarshal(msgData.Value, value); err != nil {
 		return err
 	}
-	resultCtx.SetResultCallback(value.OrderID, func(_ context.Context, _ datasourcekafka.StreamContext[*types.OrderProcessed, *types.OrderProcessed, error], _ OrderProcessedEndpointSourceHandlerState, _ *types.OrderProcessed) bool {
+	if value.EventID == "" {
+		return errors.New("order processed event ID is required")
+	}
+	resultCtx.SetResultCallback(value.EventID, func(_ context.Context, _ datasourcekafka.StreamContext[*types.OrderProcessed, *types.OrderProcessed, error], _ OrderProcessedEndpointSourceHandlerState, _ *types.OrderProcessed) bool {
 		msgData.MarkMessage("")
 		resultCtx.Done()
 		return true
@@ -93,7 +97,7 @@ func (ep *OrderProcessedEndpointSource) ConsumeMessage(ctx context.Context, sc d
 // route async pipeline results back to the correct ResultContext callback.
 // Return "" if this endpoint does not use async result routing.
 func (ep *OrderProcessedEndpointSource) GetMessageID(_ context.Context, _ datasourcekafka.StreamContext[*types.OrderProcessed, *types.OrderProcessed, error], _ OrderProcessedEndpointSourceHandlerState, value *types.OrderProcessed) string {
-	return value.OrderID
+	return value.EventID
 }
 
 // EndRequest finalises processing after Done() is signalled (or on ConsumeMessage error).

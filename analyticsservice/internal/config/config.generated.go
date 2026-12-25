@@ -995,7 +995,7 @@ func MakeConfig() *Config {
 				VisualStyle:         "account",
 				FunctionPackage:     "analytics",
 				FunctionName:        "CountOrderProcessed",
-				FunctionDescription: "Count successful and unsuccessful orders independently, then return the event unchanged.\n",
+				FunctionDescription: "Count successful and unsuccessful order result events once per event ID in a bounded window of the last 65536 distinct IDs per service instance, then return every event unchanged for acknowledgement.\nThis is local observability state; restart, rebalance to another instance or eviction may allow recounting.\n",
 			},
 
 			CycleAnalyticsInput: cfg.InputStreamConfig{
@@ -1429,7 +1429,7 @@ func MakeConfig() *Config {
 				ConsumerGroup:       "analytics-service",
 				FunctionName:        "OrderProcessedEndpoint",
 				FunctionPackage:     "endpoint",
-				FunctionDescription: "Exchange OrderProcessed events keyed by order ID.\nProducers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.\nConsumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully.\n",
+				FunctionDescription: "Exchange at-least-once OrderProcessed events keyed by order ID for partitioning. The payload has a stable event ID for consumer deduplication. Repeated publication of the same result is allowed; analytics counts each identity once within its recent-ID window.\nProducers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.\nConsumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully.\n",
 			},
 
 			StandardAnalytics: cfg.CustomEndpointConfig{

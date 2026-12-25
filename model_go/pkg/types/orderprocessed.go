@@ -11,4 +11,5 @@ type OrderProcessed struct {
 	TotalItems     int       `json:"total_items"`
 	ConfirmedItems int       `json:"confirmed_items"`
 	FailureReason  string    `json:"failure_reason,omitempty"`
+	EventID        string    `json:"event_id"`
 }

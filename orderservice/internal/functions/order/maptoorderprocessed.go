@@ -3,6 +3,9 @@ package order
 import (
 	"context"
 	runtimecfg "github.com/gorundebug/servicelib/runtime/config"
+	"sort"
+	"strconv"
+	"strings"
 
 	"github.com/gorundebug/servicelib/runtime"
 	"github.com/gorundebug/servicelib/runtime/environment"
@@ -19,16 +22,32 @@ type MapToOrderProcessed struct{}
 
 func (f *MapToOrderProcessed) Map(ctx context.Context, _ runtime.Stream, value *types2.OrderState, out runtime.Collect[*types.OrderProcessed]) {
 	confirmedItems := 0
+	itemIDs := make([]string, 0, len(value.ConfirmedItems))
 	for _, item := range value.ConfirmedItems {
-		if item != nil && item.Reserved {
-			confirmedItems++
+		if item != nil {
+			itemIDs = append(itemIDs, item.ItemID)
+			if item.Reserved {
+				confirmedItems++
+			}
 		}
 	}
 	failureReason := ""
 	if value.Status != "CONFIRMED" {
 		failureReason = value.Status
 	}
+	sort.Strings(itemIDs)
+	kind := "items"
+	if value.Status == "TIMED_OUT" {
+		kind = "timeout"
+	}
+	var eventID strings.Builder
+	for _, part := range append([]string{value.OrderID, kind}, itemIDs...) {
+		eventID.WriteString(strconv.Itoa(len(part)))
+		eventID.WriteByte(':')
+		eventID.WriteString(part)
+	}
 	out.Out(ctx, &types.OrderProcessed{
+		EventID:        eventID.String(),
 		OrderID:        value.OrderID,
 		Status:         value.Status,
 		ProcessedAt:    value.ProcessedAt,
