@@ -33,8 +33,8 @@ func (f *RouteAnalyticsResult) BuildSwitch(_ runtime.Stream, whenItems []transfo
 type RouteAnalyticsResultDependencies struct{}
 
 // MakeRouteAnalyticsResult is instantiated once at application startup via its maker function.
-// Fields of this struct are not protected by any synchronization — do not use
-// shared mutable state here without external synchronization.
+// The returned instance has no built-in synchronization. Protect shared
+// mutable state accessed by its handlers with external synchronization.
 func MakeRouteAnalyticsResult(ctx context.Context, cfg *runtimecfg.CaseStreamConfig, env environment.ServiceEnvironment, _ *RouteAnalyticsResultDependencies) (*RouteAnalyticsResult, error) {
 	return &RouteAnalyticsResult{}, nil
 }

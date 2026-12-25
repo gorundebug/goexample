@@ -74,8 +74,8 @@ type OrderProcessedEndpointSinkDependencies struct{}
 // MakeOrderProcessedEndpointSink implements the handler for the PublishOrderProcessed Kafka sink endpoint.
 // It produces messages to a Kafka topic for each message received from the stream.
 // Instantiated once at application startup via its maker function.
-// Fields of this struct are not protected by any synchronization — do not use
-// shared mutable state here without external synchronization.
+// The returned instance has no built-in synchronization. Protect shared
+// mutable state accessed by its handlers with external synchronization.
 func MakeOrderProcessedEndpointSink(ctx context.Context, cfg *runtimecfg.KafkaEndpointConfig, env environment.ServiceEnvironment, _ *OrderProcessedEndpointSinkDependencies) (*OrderProcessedEndpointSink, error) {
 	return &OrderProcessedEndpointSink{}, nil
 }

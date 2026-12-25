@@ -112,8 +112,8 @@ type OrderProcessedEndpointSourceDependencies struct{}
 // MakeOrderProcessedEndpointSource implements the handler for the OrderProcessed Kafka source endpoint.
 // It consumes messages from a Kafka topic and produces them into the stream.
 // Instantiated once at application startup via its maker function.
-// Fields of this struct are not protected by any synchronization — do not use
-// shared mutable state here without external synchronization.
+// The returned instance has no built-in synchronization. Protect shared
+// mutable state accessed by its handlers with external synchronization.
 func MakeOrderProcessedEndpointSource(ctx context.Context, cfg *runtimecfg.KafkaEndpointConfig, env environment.ServiceEnvironment, _ *OrderProcessedEndpointSourceDependencies) (*OrderProcessedEndpointSource, error) {
 	return &OrderProcessedEndpointSource{}, nil
 }
