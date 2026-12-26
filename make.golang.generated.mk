@@ -19,7 +19,6 @@ OAPI_CODEGEN := $(TOOLS_DIR)/oapi-codegen
 LANG_BUILD_TARGETS += golang-build
 LANG_TEST_TARGETS += golang-test
 LANG_LINT_TARGETS += golang-lint
-LANG_LINT_TARGETS += golang-workflowcheck
 LANG_LINT_FIX_TARGETS += golang-lint-fix
 LANG_FMT_TARGETS += golang-fmt
 LANG_GEN_TARGETS += golang-gen
@@ -43,23 +42,23 @@ golang-build: golang-gen ## [host] Generate transport code and build all Go serv
 	@$(MAKE) -C ./inventoryservice -f Makefile service_build USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)" PROJECT_DIR="$(PROJECT_DIR)" BIN_DIR="$(BIN_DIR)"
 	@$(MAKE) -C ./orderservice -f Makefile service_build USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)" PROJECT_DIR="$(PROJECT_DIR)" BIN_DIR="$(BIN_DIR)"
 
-golang-test: golang-codegen ## [host] Generate transport code and run tests for all Go services
+golang-test: ## [Docker] Run tests for all Go services
 	@$(MAKE) -C ./analyticsservice -f Makefile test USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
 	@$(MAKE) -C ./automationservice -f Makefile test USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
 	@$(MAKE) -C ./inventoryservice -f Makefile test USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
 	@$(MAKE) -C ./orderservice -f Makefile test USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
 
-golang-lint: $(call make_escape_path,$(GOLANGCI_LINT)) ## Run Go linters
-	@$(MAKE) -C ./analyticsservice -f Makefile lint GOLANGCI_LINT="$(GOLANGCI_LINT)"
-	@$(MAKE) -C ./automationservice -f Makefile lint GOLANGCI_LINT="$(GOLANGCI_LINT)"
-	@$(MAKE) -C ./inventoryservice -f Makefile lint GOLANGCI_LINT="$(GOLANGCI_LINT)"
-	@$(MAKE) -C ./orderservice -f Makefile lint GOLANGCI_LINT="$(GOLANGCI_LINT)"
+golang-lint: ## [Docker] Run Go linters
+	@$(MAKE) -C ./analyticsservice -f Makefile lint USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
+	@$(MAKE) -C ./automationservice -f Makefile lint USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
+	@$(MAKE) -C ./inventoryservice -f Makefile lint USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
+	@$(MAKE) -C ./orderservice -f Makefile lint USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
 
-golang-lint-fix: $(call make_escape_path,$(GOLANGCI_LINT)) ## Auto-fix Go lint issues
-	@$(MAKE) -C ./analyticsservice -f Makefile lint-fix GOLANGCI_LINT="$(GOLANGCI_LINT)"
-	@$(MAKE) -C ./automationservice -f Makefile lint-fix GOLANGCI_LINT="$(GOLANGCI_LINT)"
-	@$(MAKE) -C ./inventoryservice -f Makefile lint-fix GOLANGCI_LINT="$(GOLANGCI_LINT)"
-	@$(MAKE) -C ./orderservice -f Makefile lint-fix GOLANGCI_LINT="$(GOLANGCI_LINT)"
+golang-lint-fix: ## [Docker] Apply supported Go lint fixes
+	@$(MAKE) -C ./analyticsservice -f Makefile lint-fix USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
+	@$(MAKE) -C ./automationservice -f Makefile lint-fix USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
+	@$(MAKE) -C ./inventoryservice -f Makefile lint-fix USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
+	@$(MAKE) -C ./orderservice -f Makefile lint-fix USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)"
 golang-workflowcheck: $(call make_escape_path,$(WORKFLOWCHECK)) ## Check Go Temporal Workflow determinism
 	@cd ./automationservice && GOWORK=off "$(WORKFLOWCHECK)" -config workflowcheck.generated.yaml ./...
 

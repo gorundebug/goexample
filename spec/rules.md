@@ -63,6 +63,11 @@ user-owned extension points.
   infrastructure makers additionally receive their typed configuration. Runtime-owned router, handler
   or owner values are additional explicit typed arguments where required;
   makers must not recover these inputs from globals.
+- Never lose the cause of a failure. When you return or raise an error from
+  another call, wrap the original one and say what was being done:
+  `fmt.Errorf("load order %s: %w", id, err)`, with `%w` and not `%v`.
+  Do not replace it with a new general message, turn it into text, or ignore it.
+  A public response may hide the details, but log the complete error first.
 - Use generated `Makefile` targets:
   - regenerate: `make gen`
   - build: `make build`
