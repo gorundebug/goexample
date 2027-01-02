@@ -9,6 +9,7 @@ Paths and commands below are relative to the generated project root.
 | Language | `Go` |
 | Kind | `http-source` |
 | File | `orderservice/internal/functions/endpoint/processordersource.go` |
+| Test | `orderservice/internal/functions/endpoint/processordersource_test.go` |
 | Service | `Order Service` |
 
 
@@ -68,7 +69,7 @@ Response:
 - [x] Implement the Go function and propagate the received `context.Context`
 - [x] Run `make test`
 - [x] Find the existing tests of this function and of the code you change; update those whose behaviour changed and delete those of removed behaviour
-- [x] Implement meaningful assertions for this function in an existing test file that fits, or in a new one
+- [ ] Implement meaningful assertions in `orderservice/internal/functions/endpoint/processordersource_test.go`; create another test file only when no existing one fits
 - [x] If the function works with a database, broker, storage or another service, cover that with an integration test and run `make integration-test`
 - [x] Verify the endpoint/result lifecycle, including completion and error paths
 - [x] Start the project, run the command from `Call example` and record the response there
