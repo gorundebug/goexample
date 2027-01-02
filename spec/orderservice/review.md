@@ -1,7 +1,7 @@
 # Review: review
 
 - [x] SA-LIFECYCLE-001 — `orderService` — ok — `graph/example.generated.yaml:1565` "name: Order Service" / `orderservice/cmd/service/main.go:17` "if err := orderservice.Start(" / `orderservice/internal/app/service.generated.go:91` "go func() { defer close(runtimeDone); s.ServiceApp.Stop(timeoutCtx) }()" — `subject:e7057ea75582 rule:10afe2a8a230`
-- [x] SA-MODEL-008 — `orderServiceApi/processOrder` — ok — `graph/example.generated.yaml:188` "processOrder:" / `graph/example.generated.yaml:198` "httpMethodType: POST" / `graph/example.generated.yaml:1623` "type: Input" — `subject:9f52d21d4c87 rule:3407e4564e3d`
+- [x] SA-MODEL-008 — `orderServiceAPI/processOrder` — ok — `graph/example.generated.yaml:188` "processOrder:" / `graph/example.generated.yaml:198` "httpMethodType: POST" / `graph/example.generated.yaml:1623` "type: Input" — `subject:9f52d21d4c87 rule:3407e4564e3d`
 - [x] SA-ERROR-002 — `orderservice/code/cmd/service/main.go` — ok — `orderservice/cmd/service/main.go:26` "log.Printf(\"start service error: %s\", err.Error())" — `subject:da7df851dce8 rule:c3948681de40`
 - [x] SA-ERROR-002 — `orderservice/code/internal/app/service.go` — ok — `orderservice/internal/app/service.go:127` "return fmt.Errorf(\"set HTTP server makers: %w\", err)" — `subject:d876e8b8715e rule:c3948681de40`
 - [x] SA-ERROR-002 — `orderservice/code/internal/serdes/order.go` — ok — `orderservice/internal/serdes/order.go:19` "return nil, fmt.Errorf(\"value is not *types.Order\")" / `orderservice/internal/serdes/order.go:31` "return nil, fmt.Errorf(\"encode Order: %w\", err)" / `orderservice/internal/serdes/order.go:39` "return nil, fmt.Errorf(\"decode Order: %w\", err)" — `subject:8191f79056e3 rule:c3948681de40`
